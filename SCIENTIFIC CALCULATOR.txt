@@ -1,0 +1,373 @@
+#include <stdio.h>
+#include <math.h>
+
+#define MAX_ROWS 10
+#define MAX_COLS 10
+// Function to add two numbers
+double add(double a, double b) {
+    return a + b;
+}
+
+// Function to subtract two numbers
+double subtract(double a, double b) {
+    return a - b;
+}
+
+// Function to multiply two numbers
+double multiply(double a, double b) {
+    return a * b;
+}
+
+// Function to divide two numbers
+double divide(double a, double b) {
+    if (b != 0) {
+        return a / b;
+    } else {
+        printf("Error: Division by zero\n");
+        return 0;
+    }
+}
+
+// Function to calculate the square root of a number
+double calculateSquareRoot(double num) {
+    if (num >= 0) {
+        return sqrt(num);
+    } else {
+        printf("Error: Cannot calculate square root of a negative number\n");
+        return 0;
+    }
+}
+
+// Function to calculate the power of a number
+double calculatePower(double base, double exponent) {
+    return pow(base, exponent);
+}
+
+// Function to calculate sine of an angle in radians
+double calculateSin(double angle) {
+    return sin(angle);
+}
+
+// Function to calculate cosine of an angle in radians
+double calculateCos(double angle) {
+    return cos(angle);
+}
+
+// Function to calculate tangent of an angle in radians
+double calculateTan(double angle) {
+    return tan(angle);
+}
+
+// Function to calculate natural logarithm (base e)
+double calculateLog(double num) {
+    if (num > 0) {
+        return log(num);
+    } else {
+        printf("Error: Cannot calculate logarithm of a non-positive number\n");
+        return 0;
+    }
+}
+
+// Function to calculate exponential function (e^x)
+double calculateExp(double exponent) {
+    return exp(exponent);
+}
+
+// Function to calculate factorial of a non-negative integer
+double calculateFactorial(int n) {
+    if (n < 0) {
+        printf("Error: Cannot calculate factorial of a negative number\n");
+        return 0;
+    }
+
+    double result = 1;
+    for (int i = 1; i <= n; ++i) {
+        result *= i;
+    }
+
+    return result;
+}
+
+// Function to calculate absolute value
+double calculateAbsolute(double num) {
+    return fabs(num);
+}
+// Function to add two matrices
+void addMatrices(double mat1[MAX_ROWS][MAX_COLS], double mat2[MAX_ROWS][MAX_COLS], int rows, int cols, double result[MAX_ROWS][MAX_COLS]) {
+    for (int i = 0; i < rows; ++i) {
+        for (int j = 0; j < cols; ++j) {
+            result[i][j] = mat1[i][j] + mat2[i][j];
+        }
+    }
+}
+
+// Function to subtract two matrices
+void subtractMatrices(double mat1[MAX_ROWS][MAX_COLS], double mat2[MAX_ROWS][MAX_COLS], int rows, int cols, double result[MAX_ROWS][MAX_COLS]) {
+    for (int i = 0; i < rows; ++i) {
+        for (int j = 0; j < cols; ++j) {
+            result[i][j] = mat1[i][j] - mat2[i][j];
+        }
+    }
+}
+
+// Function to multiply two matrices
+void multiplyMatrices(double mat1[MAX_ROWS][MAX_COLS], double mat2[MAX_ROWS][MAX_COLS], int rows1, int cols1, int cols2, double result[MAX_ROWS][MAX_COLS]) {
+    for (int i = 0; i < rows1; ++i) {
+        for (int j = 0; j < cols2; ++j) {
+            result[i][j] = 0;
+            for (int k = 0; k < cols1; ++k) {
+                result[i][j] += mat1[i][k] * mat2[k][j];
+            }
+        }
+    }
+}
+
+// Function to transpose a matrix
+void transposeMatrix(double mat[MAX_ROWS][MAX_COLS], int rows, int cols, double result[MAX_ROWS][MAX_COLS]) {
+    for (int i = 0; i < rows; ++i) {
+        for (int j = 0; j < cols; ++j) {
+            result[j][i] = mat[i][j];
+        }
+    }
+}
+int main() {
+    int choice;
+    double num1, num2, angle, exponent;
+double  base,matrix1[MAX_ROWS][MAX_COLS], matrix2[MAX_ROWS][MAX_COLS], resultMatrix[MAX_ROWS][MAX_COLS];
+
+    
+    printf("Welcome to the Scientific Calculator\n");
+    printf("_\n");
+    printf("| 1. Addition              10. log          |\n");
+    printf("| 2. Subtraction           11. Exp          |\n");
+    printf("| 3. Multiplication        12. Fact         |\n");
+    printf("| 4. Division              13. Abs          |\n");
+    printf("| 5. Square Root           14. Matrix ADD   |\n");
+    printf("| 6. Power                 15. Matrix SUB   |\n");
+    printf("| 7. Sin                   16. Matrix MUl   |\n");
+    printf("| 8. Cos                   17. MAtrix TRANS |\n");
+    printf("| 9. Tan                                    |\n");
+    printf("|_|\n");
+
+    while (1) {
+        printf("Enter your choice (1-19, 0 to exit): ");
+        scanf("%d", &choice);
+
+        if (choice == 0) {
+            printf("Exiting the calculator\n");
+            break;
+        }
+
+        switch (choice) {
+            case 1:
+                printf("Enter two numbers: ");
+                scanf("%lf %lf", &num1, &num2);
+                printf("Result: %.2lf\n", add(num1, num2));
+                break;
+
+            case 2:
+                printf("Enter two numbers: ");
+                scanf("%lf %lf", &num1, &num2);
+                printf("Result: %.2lf\n", subtract(num1, num2));
+                break;
+
+            case 3:
+                printf("Enter two numbers: ");
+                scanf("%lf %lf", &num1, &num2);
+                printf("Result: %.2lf\n", multiply(num1, num2));
+                break;
+
+            case 4:
+                printf("Enter two numbers: ");
+                scanf("%lf %lf", &num1, &num2);
+                printf("Result: %.2lf\n", divide(num1, num2));
+                break;
+
+            case 5:
+                printf("Enter a number: ");
+                scanf("%lf", &num1);
+                printf("Result: %.2lf\n", calculateSquareRoot(num1));
+                break;
+
+            case 6:
+                printf("Enter base and exponent: ");
+                scanf("%lf %lf", &num1, &exponent);
+                printf("Result: %.2lf\n", calculatePower(num1, exponent));
+                break;
+
+            case 7:
+                printf("Enter an angle in radians: ");
+                scanf("%lf", &angle);
+                printf("Result: %.2lf\n", calculateSin(angle));
+                break;
+
+            case 8:
+                printf("Enter an angle in radians: ");
+                scanf("%lf", &angle);
+                printf("Result: %.2lf\n", calculateCos(angle));
+                break;
+
+            case 9:
+                printf("Enter an angle in radians: ");
+                scanf("%lf", &angle);
+                printf("Result: %.2lf\n", calculateTan(angle));
+                break;
+
+            case 10:
+                printf("Enter a number: ");
+                scanf("%lf", &num1);
+                printf("Result: %.2lf\n", calculateLog(num1));
+                break;
+
+            case 11:
+                printf("Enter an exponent: ");
+                scanf("%lf", &exponent);
+                printf("Result: %.2lf\n", calculateExp(exponent));
+                break;
+
+            case 12:
+                printf("Enter a non-negative integer: ");
+                int factNum;
+                scanf("%d", &factNum);
+                printf("Result: %.2lf\n", calculateFactorial(factNum));
+                break;
+
+            case 13:
+                printf("Enter a number: ");
+                scanf("%lf", &num1);
+                printf("Result: %.2lf\n", calculateAbsolute(num1));
+                break;
+
+            
+            case 14:
+                // Matrix Addition
+            printf("Enter the number of rows and columns for matrices: ");
+            int rows, cols;
+            scanf("%d %d", &rows, &cols);
+
+            printf("Enter elements for the first matrix:\n");
+            for (int i = 0; i < rows; ++i) {
+                for (int j = 0; j < cols; ++j) {
+                    printf("Enter element at position (%d, %d): ", i + 1, j + 1);
+                    scanf("%lf", &matrix1[i][j]);
+                }
+            }
+
+            printf("Enter elements for the second matrix:\n");
+            for (int i = 0; i < rows; ++i) {
+                for (int j = 0; j < cols; ++j) {
+                    printf("Enter element at position (%d, %d): ", i + 1, j + 1);
+                    scanf("%lf", &matrix2[i][j]);
+                }
+            }
+
+            addMatrices(matrix1, matrix2, rows, cols, resultMatrix);
+
+            printf("Resultant Matrix (Sum):\n");
+            for (int i = 0; i < rows; ++i) {
+                for (int j = 0; j < cols; ++j) {
+                    printf("%.2lf\t", resultMatrix[i][j]);
+                }
+                printf("\n");
+            }
+                break;
+            case 15:
+                // Matrix Subtraction
+            printf("Enter the number of rows and columns for matrices: ");
+            scanf("%d %d", &rows, &cols);
+
+            printf("Enter elements for the first matrix:\n");
+            for (int i = 0; i < rows; ++i) {
+                for (int j = 0; j < cols; ++j) {
+                    printf("Enter element at position (%d, %d): ", i + 1, j + 1);
+                    scanf("%lf", &matrix1[i][j]);
+                }
+            }
+
+            printf("Enter elements for the second matrix:\n");
+            for (int i = 0; i < rows; ++i) {
+                for (int j = 0; j < cols; ++j) {
+                    printf("Enter element at position (%d, %d): ", i + 1, j + 1);
+                    scanf("%lf", &matrix2[i][j]);
+                }
+            }
+
+            subtractMatrices(matrix1, matrix2, rows, cols, resultMatrix);
+
+            printf("Resultant Matrix (Difference):\n");
+            for (int i = 0; i < rows; ++i) {
+                for (int j = 0; j < cols; ++j) {
+                    printf("%.2lf\t", resultMatrix[i][j]);
+                }
+                printf("\n");
+            }
+                break;
+            case 16:
+                // Matrix Multiplication
+            printf("Enter the number of rows and columns for the first matrix: ");
+            int rows1, cols1;
+            scanf("%d %d", &rows1, &cols1);
+
+            printf("Enter elements for the first matrix:\n");
+            for (int i = 0; i < rows1; ++i) {
+                for (int j = 0; j < cols1; ++j) {
+                    printf("Enter element at position (%d, %d): ", i + 1, j + 1);
+                    scanf("%lf", &matrix1[i][j]);
+                }
+            }
+
+            printf("Enter the number of columns for the second matrix: ");
+            int cols2;
+            scanf("%d", &cols2);
+
+            printf("Enter elements for the second matrix:\n");
+            for (int i = 0; i < cols1; ++i) {
+                for (int j = 0; j < cols2; ++j) {
+                    printf("Enter element at position (%d, %d): ", i + 1, j + 1);
+                    scanf("%lf", &matrix2[i][j]);
+                }
+            }
+
+            multiplyMatrices(matrix1, matrix2, rows1, cols1, cols2, resultMatrix);
+
+            printf("Resultant Matrix (Product):\n");
+            for (int i = 0; i < rows1; ++i) {
+                for (int j = 0; j < cols2; ++j) {
+                    printf("%.2lf\t", resultMatrix[i][j]);
+                }
+                printf("\n");
+            }
+                break;
+            case 17:
+                            // Matrix Transposition
+            printf("Enter the number of rows and columns for the matrix: ");
+            scanf("%d %d", &rows, &cols);
+
+            printf("Enter elements for the matrix:\n");
+            for (int i = 0; i < rows; ++i) {
+                for (int j = 0; j < cols; ++j) {
+                    printf("Enter element at position (%d, %d): ", i + 1, j + 1);
+                    scanf("%lf", &matrix1[i][j]);
+                }
+            }
+
+            transposeMatrix(matrix1, rows, cols, resultMatrix);
+
+            printf("Resultant Matrix (Transposed):\n");
+            for (int i = 0; i < cols; ++i) {
+                for (int j = 0; j < rows; ++j) {
+                    printf("%.2lf\t", resultMatrix[i][j]);
+                }
+                printf("\n");
+            }
+            break;
+
+            default:
+                printf("Invalid choice\n");
+                break;
+        }
+    }
+
+    printf("Have a good day!\n");
+    return 0;
+}
